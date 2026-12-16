@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-16
+
 ### Changed
 - ci.yml's `gate` job gains `id-token: write`, so sdlc's scott-rules check can ask the Ashigaru Desk whether Scott approved a fenced rule change (a2271).
 - Gatehouse triage receives the review job's result (`review_result`), so a PR whose review died before posting anything is held instead of passing.
@@ -22,6 +24,10 @@ All notable changes to this project are documented here. The format follows
 ### Fixed
 
 - `.sdlc/bin/sdlc` is sdlc's current bootstrap again: cosign comes from Red Hat's hardened image on registry.access.redhat.com, never ghcr.io (a2130).
+
+### Security
+
+- The image now installs the fixed Apache httpd build (2.4.63-13.el10_3.9), mod_ssl and mod_http2 (2.0.29-5.el10_3.2) over its base, closing CVE-2026-137827.
 
 ## [1.1.2] - 2026-11-13
 
